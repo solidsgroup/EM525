@@ -91,7 +91,7 @@ public:
     //
     // This is a utility function 
     //
-    virtual const std::array<Set::Vector,3> & getY0() {return Y0;}
+    const std::array<Set::Vector,3> & getY0() override {return Y0;}
 
 private:
     //
