@@ -97,15 +97,31 @@ public:
                 // Add this new CST element to the list.
                 CSTs.push_back(Element::CST<MODEL>(Points,id));
             }
+            else if (str_cell_types[n] == std::to_string(9))
+            {
+                std::stringstream ss(str_cells[n]);
+                std::array<int,4> id;
+                int dummy;
+                ss >> dummy >> id[0] >> id[1] >> id[2] >> id[3];
+                Q4s.push_back(Element::Q4<MODEL>(Points,id));
+            }
+            else if (str_cell_types[n] == std::to_string(22))
+            {
+                std::stringstream ss(str_cells[n]);
+                std::array<int,6> id;
+                int dummy;
+                ss >> dummy >> id[0] >> id[1] >> id[2] >> id[3] >> id[4] >> id[5];
+                LSTs.push_back(Element::LST<MODEL>(Points,id));
+            }
+            else if (str_cell_types[n] == std::to_string(28))
+            {
+                std::stringstream ss(str_cells[n]);
+                std::array<int,9> id;
+                int dummy;
+                ss >> dummy >> id[0] >> id[1] >> id[2] >> id[3] >> id[4] >> id[5] >> id[6] >> id[7] >> id[8];
+                Q9s.push_back(Element::Q9<MODEL>(Points,id));
+            }
         }
-
-        //
-        // TODO: Repeat the CST code block above to read in Q4, LST, and Q9 elements.
-        //
-
-        //
-        // ... your code goes here ...
-        // 
 
     }
 
@@ -144,30 +160,40 @@ public:
             out << "3 " << id[0] << " " << id[1] << " " << id[2] << std::endl;
         }
 
-        // TODO: Write output above for Q4, LST, and Q9 elements, following the example
-        //       in the above code block.
+        for (int e = 0; e < Q4s.size(); e++)
+        {
+            const std::array<int,4> & id = Q4s[e].getid();
+            out << "4 " << id[0] << " " << id[1] << " " << id[2] << " " << id[3] << std::endl;
+        }
 
-        //
-        // ... your code goes here ...
-        //
+        for (int e = 0; e < LSTs.size(); e++)
+        {
+            const std::array<int,6> & id = LSTs[e].getid();
+            out << "6 " << id[0] << " " << id[1] << " " << id[2] << " "
+                << id[3] << " " << id[4] << " " << id[5] << std::endl;
+        }
 
+        for (int e = 0; e < Q9s.size(); e++)
+        {
+            const std::array<int,9> & id = Q9s[e].getid();
+            out << "9 " << id[0] << " " << id[1] << " " << id[2] << " " << id[3] << " "
+                << id[4] << " " << id[5] << " " << id[6] << " " << id[7] << " " << id[8] << std::endl;
+        }
 
-
-        
-        // Now we need to specify what kind of element each of the above rows corresponds to.
         out << std::endl;
         out << "CELL_TYPES " << nElements() << std::endl;
 
-        // CSTs are are VTK type 5, so write out one "5" for each CST in the array.
         for (int e = 0; e < CSTs.size(); e++)
             out << "5" << std::endl;
 
-        // TODO: Specify the element types above for Q4, LST, and Q9 element,s following
-        //       the example in the previous two lines.
+        for (int e = 0; e < Q4s.size(); e++)
+            out << "9" << std::endl;
 
-        //
-        // ... your code goes here ...
-        //
+        for (int e = 0; e < LSTs.size(); e++)
+            out << "22" << std::endl;
+
+        for (int e = 0; e < Q9s.size(); e++)
+            out << "28" << std::endl;
 
     }
 
