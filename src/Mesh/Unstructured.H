@@ -1,4 +1,5 @@
 #include <fstream>
+#include <sstream>
 #include <cassert>
 #include <filesystem>
 #include "Element/Element.H"
@@ -63,14 +64,22 @@ public:
         // Make sure we did not miscount.
         assert(str_cells.size() == str_cell_types.size());
         
-        // Read in all of the vertices and store in the
-        // "Points" array
-        for (int n = 0; n < str_points.size(); n++)
+        // Read in all of the vertices and store in the "Points" array.
+        // VTK allows multiple x y z triples on a single line, so we
+        // concatenate all point-section lines and parse sequentially.
         {
-            Set::Vector Point;
-            std::stringstream in(str_points[n]);
-            for (int d = 0; d < DIM; d++) in >> Point(d);
-            Points.push_back(Point);
+            std::string all_pts;
+            for (int n = 0; n < str_points.size(); n++)
+                all_pts += str_points[n] + " ";
+            std::stringstream ptstream(all_pts);
+            double x, y, z;
+            while (ptstream >> x >> y >> z)
+            {
+                Set::Vector Point;
+                Point(0) = x;
+                Point(1) = y;
+                Points.push_back(Point);
+            }
         }
         
         // Read in the CST elements
